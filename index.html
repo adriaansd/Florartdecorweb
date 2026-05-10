@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Floristería en Salamanca. Reparto a domicilio y tanatorios todos los días. Abiertos domingos y festivos. Pedidos personalizados por WhatsApp.">
+<title>Florartdeco · Floristería en Salamanca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --rose: #c8836a;
+    --rose-light: #f5e8e1;
+    --rose-dark: #8a4f38;
+    --sage: #7a8c6e;
+    --sage-light: #e8ede4;
+    --cream: #faf7f2;
+    --warm-white: #fff9f4;
+    --ink: #2c2420;
+    --ink-soft: #5a4a43;
+    --gold: #c4a265;
+    --gold-light: #f0e6d3;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.2rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,131,106,0.15);
+    transition: all 0.3s ease;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem;
+    font-weight: 400;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--rose); font-style: italic; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink-soft);
+    transition: color 0.2s;
+    font-weight: 400;
+  }
+  .nav-links a:hover { color: var(--rose); }
+  .nav-cta {
+    background: var(--rose);
+    color: white !important;
+    padding: 0.5rem 1.4rem;
+    border-radius: 2rem;
+  }
+  .nav-cta:hover { background: var(--rose-dark) !important; color: white !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 70px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 4rem 6rem 5rem;
+    position: relative; z-index: 2;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--gold-light);
+    color: var(--gold);
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 2rem;
+    margin-bottom: 2rem;
+    width: fit-content;
+    font-weight: 500;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-badge::before { content: '✦'; font-size: 0.6rem; }
+  .hero-h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.08;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero-h1 em {
+    font-style: italic;
+    color: var(--rose);
+  }
+  .hero-sub {
+    font-size: 1rem;
+    color: var(--ink-soft);
+    line-height: 1.8;
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.8s 0.2s ease both;
+    font-weight: 300;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--rose);
+    color: white;
+    padding: 0.9rem 2rem;
+    border-radius: 2rem;
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    font-weight: 400;
+    transition: all 0.25s ease;
+  }
+  .btn-primary:hover { background: var(--rose-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,131,106,0.35); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    border: 1.5px solid var(--rose);
+    color: var(--rose);
+    padding: 0.9rem 2rem;
+    border-radius: 2rem;
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    font-weight: 400;
+    transition: all 0.25s ease;
+  }
+  .btn-outline:hover { background: var(--rose); color: white; transform: translateY(-2px); }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3.5rem;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 300;
+    color: var(--rose);
+  }
+  .stat-label { font-size: 0.72rem; color: var(--ink-soft); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 400; }
+
+  .hero-right {
+    position: relative;
+    background: var(--rose-light);
+    overflow: hidden;
+  }
+  .hero-right::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 60% 40%, rgba(200,131,106,0.25) 0%, transparent 70%);
+    z-index: 1;
+  }
+  .hero-floral-bg {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 2;
+  }
+  .floral-circle {
+    width: 520px; height: 520px;
+    border-radius: 50%;
+    background: var(--warm-white);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    box-shadow: 0 0 0 20px rgba(200,131,106,0.08), 0 0 0 40px rgba(200,131,106,0.04);
+  }
+  .floral-svg { width: 380px; height: 380px; }
+
+  /* Floating petals */
+  .petal {
+    position: absolute;
+    border-radius: 50% 0 50% 0;
+    opacity: 0.6;
+    animation: floatPetal linear infinite;
+  }
+
+  /* ── SCROLL MARQUEE ── */
+  .marquee-wrap {
+    background: var(--ink);
+    padding: 1rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-track {
+    display: inline-flex;
+    animation: marquee 22s linear infinite;
+  }
+  .marquee-item {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.7);
+    padding: 0 2rem;
+    letter-spacing: 0.06em;
+    font-style: italic;
+  }
+  .marquee-dot {
+    color: var(--rose);
+    padding: 0 0.5rem;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+  .section-tag::before, .section-tag::after {
+    content: '';
+    display: block; width: 24px; height: 1px;
+    background: var(--rose);
+  }
+  .section-h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+  .section-h2 em { font-style: italic; color: var(--rose); }
+
+  /* ── SERVICES ── */
+  .services {
+    padding: 6rem 5rem;
+    background: var(--warm-white);
+  }
+  .services-header { text-align: center; margin-bottom: 4rem; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .service-card {
+    background: var(--cream);
+    border: 1px solid rgba(200,131,106,0.12);
+    border-radius: 1.5rem;
+    padding: 2.5rem 2rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--rose), var(--gold));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(44,36,32,0.08); }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-icon {
+    width: 54px; height: 54px;
+    background: var(--rose-light);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+  }
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 0.75rem;
+  }
+  .service-desc {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+  .service-price {
+    margin-top: 1.25rem;
+    font-size: 0.82rem;
+    color: var(--rose);
+    letter-spacing: 0.06em;
+    font-weight: 500;
+  }
+
+  /* ── FEATURED PRODUCTS ── */
+  .products {
+    padding: 6rem 5rem;
+    background: var(--cream);
+  }
+  .products-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 3rem;
+  }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+  .product-card {
+    background: var(--warm-white);
+    border-radius: 1.2rem;
+    overflow: hidden;
+    border: 1px solid rgba(200,131,106,0.1);
+    transition: all 0.3s ease;
+  }
+  .product-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(44,36,32,0.1); }
+  .product-img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    background: var(--rose-light);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-img-inner {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+  }
+  .product-info { padding: 1.25rem 1.25rem 1.5rem; }
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+  .product-sub { font-size: 0.78rem; color: var(--ink-soft); font-weight: 300; margin-bottom: 0.75rem; }
+  .product-footer { display: flex; align-items: center; justify-content: space-between; }
+  .product-price { font-size: 0.9rem; color: var(--rose); font-weight: 500; }
+  .product-btn {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--rose);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(200,131,106,0.4);
+    padding-bottom: 1px;
+    transition: border-color 0.2s;
+    font-weight: 400;
+  }
+  .product-btn:hover { border-color: var(--rose); }
+
+  /* ── WHY US ── */
+  .why {
+    padding: 6rem 5rem;
+    background: var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+  .why::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,131,106,0.12) 0%, transparent 70%);
+  }
+  .why-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6rem; align-items: center;
+    position: relative; z-index: 2;
+  }
+  .why-left .section-tag { color: var(--gold); }
+  .why-left .section-tag::before, .why-left .section-tag::after { background: var(--gold); }
+  .why-left .section-h2 { color: rgba(255,255,255,0.95); }
+  .why-left .section-h2 em { color: var(--rose); }
+  .why-text { color: rgba(255,255,255,0.55); font-size: 0.92rem; line-height: 1.85; margin: 1.5rem 0 2rem; font-weight: 300; }
+  .why-features { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .why-feat {
+    padding: 1.5rem;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 1rem;
+    transition: border-color 0.3s;
+  }
+  .why-feat:hover { border-color: rgba(200,131,106,0.35); }
+  .why-feat-icon { font-size: 1.4rem; margin-bottom: 0.75rem; }
+  .why-feat-name { font-size: 0.85rem; color: rgba(255,255,255,0.85); font-weight: 400; margin-bottom: 0.3rem; }
+  .why-feat-desc { font-size: 0.78rem; color: rgba(255,255,255,0.4); font-weight: 300; line-height: 1.6; }
+
+  /* Reviews panel */
+  .why-right { display: flex; flex-direction: column; gap: 1.2rem; }
+  .review-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    transition: all 0.3s;
+  }
+  .review-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(200,131,106,0.2); }
+  .review-stars { color: var(--gold); font-size: 0.8rem; margin-bottom: 0.75rem; letter-spacing: 0.1em; }
+  .review-text { font-size: 0.88rem; color: rgba(255,255,255,0.6); line-height: 1.7; font-style: italic; font-weight: 300; font-family: 'Cormorant Garamond', serif; font-size: 1rem; }
+  .review-author { margin-top: 1rem; font-size: 0.75rem; color: rgba(255,255,255,0.35); letter-spacing: 0.06em; font-weight: 400; }
+  .review-rating-block {
+    display: flex; align-items: center; gap: 1.5rem;
+    padding: 1.5rem;
+    background: var(--rose);
+    border-radius: 1rem;
+  }
+  .rating-big { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 300; color: white; line-height: 1; }
+  .rating-info p { font-size: 0.8rem; color: rgba(255,255,255,0.8); font-weight: 300; }
+  .rating-info strong { color: white; font-weight: 400; }
+
+  /* ── CATEGORIES SHOWCASE ── */
+  .showcase {
+    padding: 6rem 5rem;
+    background: var(--sage-light);
+  }
+  .showcase-header { text-align: center; margin-bottom: 4rem; }
+  .showcase-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 1.2rem;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .showcase-item {
+    border-radius: 1.5rem;
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: auto;
+    min-height: 220px;
+    background: var(--rose-light);
+    display: flex; align-items: flex-end;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+  .showcase-item:hover { transform: scale(1.015); }
+  .showcase-item.large { grid-row: span 2; min-height: 460px; }
+  .showcase-bg {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 6rem;
+    opacity: 0.3;
+  }
+  .showcase-item.large .showcase-bg { font-size: 10rem; }
+  .showcase-overlay {
+    position: relative; z-index: 2;
+    padding: 1.5rem;
+    background: linear-gradient(0deg, rgba(44,36,32,0.75) 0%, transparent 100%);
+    width: 100%;
+  }
+  .showcase-cat {
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    font-weight: 400;
+    margin-bottom: 0.3rem;
+  }
+  .showcase-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 400;
+    color: white;
+  }
+  .showcase-item.large .showcase-name { font-size: 1.8rem; }
+
+  /* ── INFO BANNER ── */
+  .info-banner {
+    padding: 4rem 5rem;
+    background: var(--rose-light);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+  .info-item { text-align: center; }
+  .info-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
+  .info-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+  .info-desc { font-size: 0.8rem; color: var(--ink-soft); font-weight: 300; line-height: 1.6; }
+
+  /* ── CONTACT ── */
+  .contact {
+    padding: 6rem 5rem;
+    background: var(--warm-white);
+  }
+  .contact-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: start;
+  }
+  .contact-form {
+    display: flex; flex-direction: column; gap: 1.2rem;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); font-weight: 400; }
+  .form-input, .form-select, .form-textarea {
+    background: var(--cream);
+    border: 1px solid rgba(200,131,106,0.2);
+    border-radius: 0.75rem;
+    padding: 0.85rem 1rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.9rem;
+    color: var(--ink);
+    font-weight: 300;
+    transition: border-color 0.2s;
+    outline: none;
+    -webkit-appearance: none;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--rose); }
+  .form-textarea { resize: vertical; min-height: 120px; }
+  .form-submit {
+    background: var(--rose);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 2rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    width: fit-content;
+  }
+  .form-submit:hover { background: var(--rose-dark); transform: translateY(-2px); }
+
+  .contact-info { display: flex; flex-direction: column; gap: 2rem; padding-top: 1rem; }
+  .contact-block {}
+  .contact-block-label { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rose); font-weight: 500; margin-bottom: 0.5rem; }
+  .contact-block-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-weight: 400; color: var(--ink);
+    text-decoration: none;
+    display: block; transition: color 0.2s;
+  }
+  .contact-block-value:hover { color: var(--rose); }
+  .contact-block-sub { font-size: 0.82rem; color: var(--ink-soft); font-weight: 300; margin-top: 0.25rem; }
+  .hours-grid { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1.5rem; }
+  .hours-day { font-size: 0.82rem; color: var(--ink-soft); font-weight: 300; }
+  .hours-time { font-size: 0.82rem; color: var(--ink); font-weight: 400; }
+  .whatsapp-btn {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    background: #25d366;
+    color: white;
+    padding: 0.85rem 1.75rem;
+    border-radius: 2rem;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    transition: all 0.25s ease;
+    width: fit-content;
+    margin-top: 0.5rem;
+  }
+  .whatsapp-btn:hover { background: #1da851; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37,211,102,0.35); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    padding: 3.5rem 5rem 2rem;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 4rem; padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-brand {}
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 400;
+    color: white;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .footer-logo span { color: var(--rose); font-style: italic; }
+  .footer-desc { font-size: 0.82rem; color: rgba(255,255,255,0.4); line-height: 1.75; font-weight: 300; max-width: 260px; }
+  .footer-col-title { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); font-weight: 400; margin-bottom: 1.25rem; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-links a { font-size: 0.85rem; color: rgba(255,255,255,0.55); text-decoration: none; transition: color 0.2s; font-weight: 300; }
+  .footer-links a:hover { color: var(--rose); }
+  .footer-bottom {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 2rem;
+  }
+  .footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.25); font-weight: 300; }
+  .footer-rating { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: rgba(255,255,255,0.35); }
+  .footer-stars { color: var(--gold); }
+
+  /* ── FIXED WA BUTTON ── */
+  .fixed-wa {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
+    width: 58px; height: 58px;
+    border-radius: 50%;
+    background: #25d366;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    text-decoration: none;
+    font-size: 1.6rem;
+    transition: all 0.25s ease;
+    animation: pulse-green 2s ease infinite;
+  }
+  .fixed-wa:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.55); animation: none; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes floatPetal {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.5; }
+    90% { opacity: 0.5; }
+    100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+  }
+  @keyframes pulse-green {
+    0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 4px 30px rgba(37,211,102,0.65); }
+  }
+  @keyframes sway {
+    0%, 100% { transform: rotate(-3deg) translateX(0); }
+    50% { transform: rotate(3deg) translateX(8px); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 3rem 1.5rem; }
+    .services, .products, .why, .showcase, .contact, .info-banner { padding: 3.5rem 1.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    .why-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .showcase-grid { grid-template-columns: 1fr 1fr; }
+    .showcase-item.large { grid-row: span 1; min-height: 220px; }
+    .info-banner { grid-template-columns: 1fr 1fr; }
+    .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .products-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Flor<span>art</span>deco</a>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#catalogo">Catálogo</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="tel:+34625114933" class="nav-cta">📞 625 11 49 33</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">Floristería en Salamanca · Desde el corazón de la ciudad</div>
+    <h1 class="hero-h1">Flores que<br><em>hablan</em> por ti</h1>
+    <p class="hero-sub">Ramos, bouquets, coronas y centros elaborados con mimo y profesionalidad. Entregamos a domicilio y en tanatorios todos los días de la semana, incluso domingos y festivos.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/34625114933" class="btn-primary">💬 Pedir por WhatsApp</a>
+      <a href="#catalogo" class="btn-outline">Ver catálogo →</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">4,6 ★</div>
+        <div class="stat-label">Valoración Google</div>
+      </div>
+      <div>
+        <div class="stat-num">524</div>
+        <div class="stat-label">Reseñas verificadas</div>
+      </div>
+      <div>
+        <div class="stat-num">7/7</div>
+        <div class="stat-label">Días abiertos</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <!-- Animated petals -->
+    <div class="hero-floral-bg">
+      <div class="floral-circle">
+        <svg class="floral-svg" viewBox="0 0 380 380" xmlns="http://www.w3.org/2000/svg">
+          <!-- Center -->
+          <circle cx="190" cy="190" r="42" fill="#c8836a" opacity="0.9"/>
+          <circle cx="190" cy="190" r="30" fill="#f5e8e1"/>
+          <circle cx="190" cy="190" r="14" fill="#c8836a" opacity="0.7"/>
+          <!-- Petals outer ring -->
+          <g transform="rotate(0,190,190)"><ellipse cx="190" cy="118" rx="28" ry="50" fill="#e8a88c" opacity="0.75"/></g>
+          <g transform="rotate(45,190,190)"><ellipse cx="190" cy="118" rx="28" ry="50" fill="#d4947c" opacity="0.6"/></g>
+          <g transform="rotate(90,190,190)"><ellipse cx="190" cy="118" rx="28" ry="50" fill="#e8a88c" opacity="0.75"/></g>
+          <g transform="rotate(135,190,190)"><ellipse cx="190" cy="118" rx="28" ry="50" fill="#d4947c" opacity="0.6"/></g>
+          <g transform="rotate(180,190,190)"><ellipse cx="190" cy="118" rx="28" ry="50" fill="#e8a88c" opacity="0.75"/></g>
+          <g transform="rotate(225,190,190)"><ellipse cx="190" cy="118" rx="28" ry="50" fill="#d4947c" opacity="0.6"/></g>
+          <g transform="rotate(270,190,190)"><ellipse cx="190" cy="118" rx="28" ry="50" fill="#e8a88c" opacity="0.75"/></g>
+          <g transform="rotate(315,190,190)"><ellipse cx="190" cy="118" rx="28" ry="50" fill="#d4947c" opacity="0.6"/></g>
+          <!-- Inner ring -->
+          <g transform="rotate(22,190,190)"><ellipse cx="190" cy="143" rx="18" ry="33" fill="#c8836a" opacity="0.65"/></g>
+          <g transform="rotate(67,190,190)"><ellipse cx="190" cy="143" rx="18" ry="33" fill="#bf7860" opacity="0.55"/></g>
+          <g transform="rotate(112,190,190)"><ellipse cx="190" cy="143" rx="18" ry="33" fill="#c8836a" opacity="0.65"/></g>
+          <g transform="rotate(157,190,190)"><ellipse cx="190" cy="143" rx="18" ry="33" fill="#bf7860" opacity="0.55"/></g>
+          <g transform="rotate(202,190,190)"><ellipse cx="190" cy="143" rx="18" ry="33" fill="#c8836a" opacity="0.65"/></g>
+          <g transform="rotate(247,190,190)"><ellipse cx="190" cy="143" rx="18" ry="33" fill="#bf7860" opacity="0.55"/></g>
+          <g transform="rotate(292,190,190)"><ellipse cx="190" cy="143" rx="18" ry="33" fill="#c8836a" opacity="0.65"/></g>
+          <g transform="rotate(337,190,190)"><ellipse cx="190" cy="143" rx="18" ry="33" fill="#bf7860" opacity="0.55"/></g>
+          <!-- Leaves -->
+          <g transform="rotate(20,190,190)">
+            <ellipse cx="190" cy="65" rx="12" ry="24" fill="#7a8c6e" opacity="0.5" transform="rotate(-15,190,65)"/>
+          </g>
+          <g transform="rotate(110,190,190)">
+            <ellipse cx="190" cy="65" rx="12" ry="24" fill="#7a8c6e" opacity="0.45" transform="rotate(10,190,65)"/>
+          </g>
+          <g transform="rotate(200,190,190)">
+            <ellipse cx="190" cy="65" rx="12" ry="24" fill="#7a8c6e" opacity="0.5" transform="rotate(-5,190,65)"/>
+          </g>
+          <g transform="rotate(290,190,190)">
+            <ellipse cx="190" cy="65" rx="12" ry="24" fill="#7a8c6e" opacity="0.45" transform="rotate(8,190,65)"/>
+          </g>
+          <!-- Small decorative dots -->
+          <circle cx="190" cy="76" r="3" fill="#c8836a" opacity="0.5"/>
+          <circle cx="256" cy="124" r="3" fill="#c8836a" opacity="0.5"/>
+          <circle cx="256" cy="256" r="3" fill="#c8836a" opacity="0.5"/>
+          <circle cx="124" cy="256" r="3" fill="#c8836a" opacity="0.5"/>
+          <circle cx="124" cy="124" r="3" fill="#c8836a" opacity="0.5"/>
+        </svg>
+      </div>
+    </div>
+    <!-- Small decorative elements -->
+    <div style="position:absolute;top:15%;left:10%;font-size:1.2rem;opacity:0.5;animation:sway 4s ease-in-out infinite;">🌿</div>
+    <div style="position:absolute;top:25%;right:12%;font-size:0.9rem;opacity:0.4;animation:sway 5s 1s ease-in-out infinite;">✿</div>
+    <div style="position:absolute;bottom:20%;left:15%;font-size:1rem;opacity:0.4;animation:sway 6s 0.5s ease-in-out infinite;">🌸</div>
+    <div style="position:absolute;bottom:30%;right:10%;font-size:1.4rem;opacity:0.35;animation:sway 4.5s 2s ease-in-out infinite;">🌱</div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">Ramos de rosas</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Bouquets personalizados</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Orquídeas de calidad</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Arreglos funerarios</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Reparto a domicilio</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Entregas en tanatorio</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Especial graduaciones</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Envíos nacionales e internacionales</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Ramos de rosas</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Bouquets personalizados</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Orquídeas de calidad</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Arreglos funerarios</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Reparto a domicilio</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Entregas en tanatorio</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Especial graduaciones</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Envíos nacionales e internacionales</span><span class="marquee-dot">✦</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="servicios">
+  <div class="services-header">
+    <div class="section-tag">Nuestros servicios</div>
+    <h2 class="section-h2">Todo lo que necesitas,<br><em>cuando lo necesitas</em></h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">💐</div>
+      <div class="service-name">Ramos y Bouquets</div>
+      <div class="service-desc">Ramos de rosas, flores silvestres y composiciones variadas elaboradas con las flores más frescas. Personalizamos color, tamaño y presentación según tu gusto.</div>
+      <div class="service-price">Desde 25 €</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌸</div>
+      <div class="service-name">Orquídeas y Plantas</div>
+      <div class="service-desc">Gran variedad de orquídeas de 2, 3 y 4 varas en jardineras de madera vintage, bases de cristal y cestas artesanales. Centros de plantas naturales decorados.</div>
+      <div class="service-price">Desde 25 €</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🕊️</div>
+      <div class="service-name">Arreglos Funerarios</div>
+      <div class="service-desc">Coronas, centros y ramos de flor natural con cinta e inscripción personalizada. Entrega directa en tanatorios y cementerios de Salamanca todos los días.</div>
+      <div class="service-price">Coronas desde 150 €</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎓</div>
+      <div class="service-name">Especial Graduaciones</div>
+      <div class="service-desc">Bouquets y ramos especiales para celebrar ese día tan especial. Disponibles en todos los colores y tamaños. Ideal para sorprender a tu graduado o graduada.</div>
+      <div class="service-price">Desde 25 €</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🚚</div>
+      <div class="service-name">Reparto a Domicilio</div>
+      <div class="service-desc">Entregamos en Salamanca y provincia todos los días de la semana, incluidos domingos y festivos. Máxima rapidez y garantía. También envíos nacionales e internacionales.</div>
+      <div class="service-price">Consultar tarifas</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✨</div>
+      <div class="service-name">Eventos y Decoración</div>
+      <div class="service-desc">Decoramos bodas, cumpleaños, bautizos y cualquier tipo de evento. Centros de mesa, arcos florales y composiciones a medida. Presupuesto sin compromiso.</div>
+      <div class="service-price">Presupuesto personalizado</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT CATALOG -->
+<section class="products" id="catalogo">
+  <div class="products-header">
+    <div>
+      <div class="section-tag">Catálogo</div>
+      <h2 class="section-h2">Nuestras <em>creaciones</em></h2>
+    </div>
+    <a href="https://wa.me/34625114933?text=Hola,%20me%20gustaría%20ver%20el%20catálogo%20completo" class="btn-outline" style="white-space:nowrap;">Ver catálogo completo →</a>
+  </div>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-img" style="background:#f5e8e1;">
+        <div class="product-img-inner">🌹</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Ramo de rosas rojas</div>
+        <div class="product-sub">Ramos y Bouquets</div>
+        <div class="product-footer">
+          <span class="product-price">Desde 25 €</span>
+          <a href="https://wa.me/34625114933" class="product-btn">Pedir →</a>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img" style="background:#eaf3de;">
+        <div class="product-img-inner">🌷</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Bouquet variado</div>
+        <div class="product-sub">Ramos y Bouquets</div>
+        <div class="product-footer">
+          <span class="product-price">Desde 25 €</span>
+          <a href="https://wa.me/34625114933" class="product-btn">Pedir →</a>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img" style="background:#e8ede4;">
+        <div class="product-img-inner">🌸</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Orquídea 3 varas</div>
+        <div class="product-sub">Orquídeas y Plantas</div>
+        <div class="product-footer">
+          <span class="product-price">Desde 25 €</span>
+          <a href="https://wa.me/34625114933" class="product-btn">Pedir →</a>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img" style="background:#f0e6d3;">
+        <div class="product-img-inner">🌿</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Cestón de plantas</div>
+        <div class="product-sub">Cestas y Plantas</div>
+        <div class="product-footer">
+          <span class="product-price">Desde 40 €</span>
+          <a href="https://wa.me/34625114933" class="product-btn">Pedir →</a>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img" style="background:#fbeaf0;">
+        <div class="product-img-inner">💐</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Centro floral variado</div>
+        <div class="product-sub">Centros Decorativos</div>
+        <div class="product-footer">
+          <span class="product-price">Desde 60 €</span>
+          <a href="https://wa.me/34625114933" class="product-btn">Pedir →</a>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img" style="background:#e1f5ee;">
+        <div class="product-img-inner">🌺</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Bouquet con osito y bombones</div>
+        <div class="product-sub">Regalos especiales</div>
+        <div class="product-footer">
+          <span class="product-price">Desde 35 €</span>
+          <a href="https://wa.me/34625114933" class="product-btn">Pedir →</a>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img" style="background:#faece7;">
+        <div class="product-img-inner">🕊️</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Corona funeraria básica</div>
+        <div class="product-sub">Arreglos Funerarios</div>
+        <div class="product-footer">
+          <span class="product-price">Desde 120 €</span>
+          <a href="https://wa.me/34625114933" class="product-btn">Pedir →</a>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img" style="background:#faeeda;">
+        <div class="product-img-inner">🎓</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Ramo de graduación</div>
+        <div class="product-sub">Graduaciones</div>
+        <div class="product-footer">
+          <span class="product-price">Desde 25 €</span>
+          <a href="https://wa.me/34625114933" class="product-btn">Pedir →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US / REVIEWS -->
+<section class="why" id="nosotros">
+  <div class="why-inner">
+    <div class="why-left">
+      <div class="section-tag">Por qué elegirnos</div>
+      <h2 class="section-h2">Profesionalidad<br>y <em>pasión floral</em></h2>
+      <p class="why-text">Somos una floristería familiar en el corazón de Salamanca, comprometida con la calidad y la atención personalizada. Cada arreglo lo cuidamos como si fuera para nosotros mismos. Nos encargamos de que tu mensaje llegue a través de las flores.</p>
+      <div class="why-features">
+        <div class="why-feat">
+          <div class="why-feat-icon">🌙</div>
+          <div class="why-feat-name">Abiertos 365 días</div>
+          <div class="why-feat-desc">Domingos y festivos incluidos, sin excepción</div>
+        </div>
+        <div class="why-feat">
+          <div class="why-feat-icon">⚡</div>
+          <div class="why-feat-name">Máxima rapidez</div>
+          <div class="why-feat-desc">Entregamos el mismo día en Salamanca</div>
+        </div>
+        <div class="why-feat">
+          <div class="why-feat-icon">🌍</div>
+          <div class="why-feat-name">Nacional e internacional</div>
+          <div class="why-feat-desc">Enviamos a cualquier punto de España y el mundo</div>
+        </div>
+        <div class="why-feat">
+          <div class="why-feat-icon">💳</div>
+          <div class="why-feat-name">Todos los pagos</div>
+          <div class="why-feat-desc">Tarjeta, transferencia, Bizum y PayPal</div>
+        </div>
+      </div>
+    </div>
+    <div class="why-right">
+      <div class="review-rating-block">
+        <div class="rating-big">4,6</div>
+        <div class="rating-info">
+          <div style="color:rgba(255,255,255,0.9);font-size:0.95rem;margin-bottom:0.2rem;">★★★★★</div>
+          <strong>524 reseñas en Google</strong>
+          <p>Floristería de confianza en Salamanca</p>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Encantado con el servicio. He contactado con ellos en dos ocasiones para enviar flores a domicilio y siempre han demostrado una gran profesionalidad y puntualidad."</div>
+        <div class="review-author">— Javi Monzón · Hace 2 meses</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Excelente servicio. Pedí un envío a domicilio desde Puerto Rico y el mismo día se realizó la entrega en España. ¡Totalmente recomendados!"</div>
+        <div class="review-author">— Aidelyne Velez Vega · Hace 3 meses</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Sin dudarlo repetiremos. La abuela a la que se le llevó el ramo quedó completamente encantada. Muchas gracias por la profesionalidad y el trato recibido."</div>
+        <div class="review-author">— Cliente satisfecho · Google</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES SHOWCASE -->
+<section class="showcase">
+  <div class="showcase-header">
+    <div class="section-tag">Colecciones</div>
+    <h2 class="section-h2">Flores para cada <em>momento</em></h2>
+  </div>
+  <div class="showcase-grid">
+    <div class="showcase-item large" style="background: linear-gradient(135deg, #f5e8e1 0%, #e8d0c5 100%);">
+      <div class="showcase-bg">🌹</div>
+      <div class="showcase-overlay">
+        <div class="showcase-cat">Más popular</div>
+        <div class="showcase-name">Ramos de rosas y flores variadas</div>
+      </div>
+    </div>
+    <div class="showcase-item" style="background: linear-gradient(135deg, #e8ede4 0%, #d4e0ce 100%);">
+      <div class="showcase-bg">🌸</div>
+      <div class="showcase-overlay">
+        <div class="showcase-cat">Plantas</div>
+        <div class="showcase-name">Orquídeas</div>
+      </div>
+    </div>
+    <div class="showcase-item" style="background: linear-gradient(135deg, #f0e6d3 0%, #e0d0b8 100%);">
+      <div class="showcase-bg">🎓</div>
+      <div class="showcase-overlay">
+        <div class="showcase-cat">Especial</div>
+        <div class="showcase-name">Graduaciones</div>
+      </div>
+    </div>
+    <div class="showcase-item" style="background: linear-gradient(135deg, #fbeaf0 0%, #f0d4e0 100%);">
+      <div class="showcase-bg">🌿</div>
+      <div class="showcase-overlay">
+        <div class="showcase-cat">Naturaleza</div>
+        <div class="showcase-name">Cestas y plantas</div>
+      </div>
+    </div>
+    <div class="showcase-item" style="background: linear-gradient(135deg, #e6f1fb 0%, #cce0f5 100%);">
+      <div class="showcase-bg">🕊️</div>
+      <div class="showcase-overlay">
+        <div class="showcase-cat">Servicio especial</div>
+        <div class="showcase-name">Arreglos funerarios</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO BANNER -->
+<div class="info-banner">
+  <div class="info-item">
+    <div class="info-icon">🏪</div>
+    <div class="info-title">C. Cta. del Sancti-Spíritus</div>
+    <div class="info-desc">37001 Salamanca<br>Semi esquina a Gran Vía</div>
+  </div>
+  <div class="info-item">
+    <div class="info-icon">🕐</div>
+    <div class="info-title">Abiertos todos los días</div>
+    <div class="info-desc">Lunes a sábado: 10:00–14:00 / 17:00–20:00<br>Domingos y festivos: 11:00–19:30</div>
+  </div>
+  <div class="info-item">
+    <div class="info-icon">🏳️‍🌈</div>
+    <div class="info-title">Comercio inclusivo</div>
+    <div class="info-desc">Amigable con la comunidad LGBTQ+<br>Empresa de propietarias mujeres</div>
+  </div>
+  <div class="info-item">
+    <div class="info-icon">⭐</div>
+    <div class="info-title">4,6 en Google</div>
+    <div class="info-desc">Más de 524 reseñas de clientes<br>satisfechos en Salamanca y toda España</div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contacto">
+  <div class="contact-inner">
+    <div>
+      <div class="section-tag">Contacto</div>
+      <h2 class="section-h2" style="margin-bottom:2rem;">Haz tu <em>pedido</em></h2>
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="nombre">Tu nombre</label>
+            <input class="form-input" id="nombre" type="text" placeholder="María García">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="telefono">Teléfono</label>
+            <input class="form-input" id="telefono" type="tel" placeholder="600 000 000">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="tipo">Tipo de arreglo</label>
+          <select class="form-select" id="tipo">
+            <option value="">Selecciona una opción...</option>
+            <option>Ramo de rosas</option>
+            <option>Bouquet variado</option>
+            <option>Orquídea</option>
+            <option>Cesta de plantas</option>
+            <option>Centro floral</option>
+            <option>Arreglo funerario / Corona</option>
+            <option>Especial graduaciones</option>
+            <option>Decoración de evento</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="mensaje">Tu mensaje o pedido</label>
+          <textarea class="form-textarea" id="mensaje" placeholder="Cuéntanos qué necesitas: ocasión, colores preferidos, fecha de entrega, dirección..."></textarea>
+        </div>
+        <button class="form-submit" onclick="sendWA()">Enviar por WhatsApp ✉️</button>
+      </div>
+    </div>
+    <div class="contact-info">
+      <div class="contact-block">
+        <div class="contact-block-label">Teléfono y WhatsApp</div>
+        <a href="tel:+34625114933" class="contact-block-value">625 11 49 33</a>
+        <div class="contact-block-sub">Llamadas, mensajes y videollamadas</div>
+        <a href="https://wa.me/34625114933" class="whatsapp-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Contactar por WhatsApp
+        </a>
+      </div>
+      <div class="contact-block">
+        <div class="contact-block-label">Dirección</div>
+        <a href="https://maps.google.com/?q=C.+Cta.+del+Sancti-Spiritus,+Salamanca" class="contact-block-value">C. Cta. del Sancti-Spíritus</a>
+        <div class="contact-block-sub">37001 Salamanca · Semi esquina a Gran Vía</div>
+      </div>
+      <div class="contact-block">
+        <div class="contact-block-label">Horario semanal</div>
+        <div class="hours-grid">
+          <span class="hours-day">Lun – Sáb</span><span class="hours-time">10:00–14:00 / 17:00–20:00</span>
+          <span class="hours-day">Domingo</span><span class="hours-time">11:00–19:30</span>
+          <span class="hours-day">Festivos</span><span class="hours-time">Abiertos · consultar hora</span>
+        </div>
+      </div>
+      <div class="contact-block">
+        <div class="contact-block-label">Formas de pago</div>
+        <div class="contact-block-sub" style="font-size:0.9rem;">💳 Tarjeta · 📲 Bizum · 🏦 Transferencia · 🅿️ PayPal</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="footer-logo">Flor<span>art</span>deco</span>
+      <p class="footer-desc">Floristería en el corazón de Salamanca. Flores frescas, arreglos únicos y servicio personalizado todos los días del año.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Servicios</div>
+      <ul class="footer-links">
+        <li><a href="#servicios">Ramos y Bouquets</a></li>
+        <li><a href="#servicios">Orquídeas y Plantas</a></li>
+        <li><a href="#servicios">Arreglos Funerarios</a></li>
+        <li><a href="#servicios">Especial Graduaciones</a></li>
+        <li><a href="#servicios">Reparto a Domicilio</a></li>
+        <li><a href="#servicios">Decoración de Eventos</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contacto</div>
+      <ul class="footer-links">
+        <li><a href="tel:+34625114933">📞 625 11 49 33</a></li>
+        <li><a href="https://wa.me/34625114933">💬 WhatsApp</a></li>
+        <li><a href="#">📍 C. Cta. del Sancti-Spíritus, Salamanca</a></li>
+        <li><a href="https://www.florartdecosalamanca.com">🌐 florartdecosalamanca.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Florartdeco Salamanca · Todos los derechos reservados</div>
+    <div class="footer-rating">
+      <span class="footer-stars">★★★★★</span>
+      <span>4,6 · 524 reseñas Google</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Fixed WhatsApp button -->
+<a href="https://wa.me/34625114933?text=Hola,%20me%20gustaría%20hacer%20un%20pedido" class="fixed-wa" title="Contactar por WhatsApp" aria-label="Abrir WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+function sendWA() {
+  const nombre = document.getElementById('nombre').value;
+  const telefono = document.getElementById('telefono').value;
+  const tipo = document.getElementById('tipo').value;
+  const mensaje = document.getElementById('mensaje').value;
+  let text = 'Hola, me gustaría hacer un pedido en Florartdeco.\n\n';
+  if (nombre) text += '👤 Nombre: ' + nombre + '\n';
+  if (telefono) text += '📞 Teléfono: ' + telefono + '\n';
+  if (tipo) text += '💐 Tipo: ' + tipo + '\n';
+  if (mensaje) text += '\n📝 Detalles: ' + mensaje;
+  window.open('https://wa.me/34625114933?text=' + encodeURIComponent(text), '_blank');
+}
+
+// Scroll-reveal animation
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.service-card, .product-card, .why-feat, .review-card, .showcase-item, .info-item').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(24px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
